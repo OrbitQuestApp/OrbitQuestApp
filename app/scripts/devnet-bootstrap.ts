@@ -51,6 +51,8 @@ import {
   getCreateOrgInstructionAsync,
   getCreateProgramInstructionAsync,
   getCreateStatusListInstructionAsync,
+  getRevokeGrantInstruction,
+  getSetOrgAuthorityInstructionAsync,
   findSasCredentialPda,
   findSasSchemaPda,
   findSchemaConfigPda,
@@ -60,6 +62,8 @@ import {
 const APP_DIR = process.cwd(); // correr desde app/
 const ENV_FILE = path.join(APP_DIR, '.env');
 const OUT_FILE = path.join(APP_DIR, 'lib', 'chain', 'devnet.json');
+const BACKUP_DIR = path.join(os.homedir(), '.config', 'orbitquest');
+const BACKUP_FILE = path.join(BACKUP_DIR, 'devnet-keys.env');
 const RPC_URL = process.env.RPC_URL ?? 'https://api.devnet.solana.com';
 
 const rpc = createSolanaRpc(RPC_URL);
@@ -121,6 +125,10 @@ function flushEnv() {
     '\n';
   fs.appendFileSync(ENV_FILE, block);
   console.log(`  + ${newEnv.length} llaves nuevas agregadas a app/.env`);
+  // Respaldo fuera del repo: si se pierde app/.env, las llaves siguen aquí.
+  fs.mkdirSync(BACKUP_DIR, { recursive: true, mode: 0o700 });
+  fs.appendFileSync(BACKUP_FILE, `# ${new Date().toISOString()}` + block, { mode: 0o600 });
+  console.log(`  + respaldo en ${BACKUP_FILE}`);
 }
 
 // ------------------------------------------------------------------ envío
@@ -212,9 +220,15 @@ async function main() {
 
     // Org
     const [org] = await findOrgPda({ orgId: orgIdBytes });
-    if (!(await fetchMaybeOrganization(rpc, org)).exists) {
+    const orgAcc = await fetchMaybeOrganization(rpc, org);
+    if (!orgAcc.exists) {
       const ix = await getCreateOrgInstructionAsync({ admin: deployer, payer: relayer, orgId: orgIdBytes, authority: orgAuth.address });
       await send(relayer, [ix], 'create_org');
+    } else if (orgAcc.data.authority !== orgAuth.address) {
+      // Recuperación: la llave de la org no coincide (p. ej. se perdió el .env).
+      // El admin de Config puede reasignarla (set_org_authority, D17).
+      const ix = await getSetOrgAuthorityInstructionAsync({ org, signer: deployer, new: orgAuth.address });
+      await send(relayer, [ix], `set_org_authority → ${orgAuth.address}`);
     } else console.log('  · org ya existe');
 
     // Programa + credential SAS
@@ -263,6 +277,15 @@ async function main() {
       });
       await send(relayer, [ix], 'create_grant');
     } else console.log('  · grant ya existe');
+
+    // Si había un grant con otra llave (perdida), se revoca: nadie más debe poder usarlo.
+    if (prevB && prevB.grantSigner !== grantKey.address) {
+      const old = await fetchMaybeIssuerGrant(rpc, prevB.grant as typeof grant);
+      if (old.exists && old.data.revokedAt === 0n) {
+        const ix = getRevokeGrantInstruction({ org, program, authority: orgAuth, grant: prevB.grant as typeof grant });
+        await send(relayer, [ix], `revoke_grant (llave anterior ${prevB.grantSigner})`);
+      }
+    }
 
     out.brands[b.key] = {
       name: b.name, orgId: hex(orgIdBytes), org, orgAuthority: orgAuth.address, progId: hex(progIdBytes), program,

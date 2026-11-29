@@ -3,19 +3,19 @@
   "programId": "5AfmEZvPxQ2cexY7mx71haivJbZvLtHHNEmp9qNn58Me",
   "config": "9DzP4cUEL5w47EuMLiu9Rh5HGRG2jx4TpDH65HevpkFC",
   "admin": "BLYqpbLZw88EAU5VgxbwMC2SNWbQGAjvgLn6fYALpNxg",
-  "relayer": "BHEnxkyQZ7fVKEceygyGG9Ww9eBEr2hxu13g96mjCVCZ",
+  "relayer": "7m1ctYHH19DMaWCaybuTMmLj8oBWkPSMyLo3ipALo5d2",
   "brands": {
     "ct": {
       "name": "Café Tropical",
       "orgId": "20bef109f2c94374ad1e4a7998c9e534",
       "org": "8BsCtEK2YwBKj3zEFFvHGHdthvqNkwbs2XURQk57v5kZ",
-      "orgAuthority": "GFqyXmm4gS9wGuQRh17W9sCAm5LNW9GhVAZ1tvu9dE98",
+      "orgAuthority": "kW9CQoT2qyteTuCeV5TEerjUfWDbezuLfgDabLU6aZt",
       "progId": "59f3f90a6d3f40e19fcd5e2bd8ab9897",
       "program": "GsmNq6cZ3kvb1k6Vno5WFmpWkKZtL73HvdxVbVHYiXD2",
       "sasCredential": "EVdBxXeaPGPRbiJ6XSfnnK9xe7Vbu6grFcZJVpqS16Ra",
       "statusList": "7VtBu4rFnP4bvnPQLpvsKyTzkggxmSxzsURMmJbtR6ia",
-      "grantSigner": "2uumHA77hALKLeXPaXyHctGzc5ysYirFL2tRSABcaFGi",
-      "grant": "HmN4wgKSc8tnvUCQRuUqHjuEb2haE7juJT1APKPbqEKJ",
+      "grantSigner": "9LeEckAE5VYKopn66mKbverE48vNXZTqxBGJJisPDpUv",
+      "grant": "8Yphfjs9697CvHV2PJJ9YiYWzdsHoHitrBYdmw1tTQxe",
       "schemas": [
         {
           "index": 0,
@@ -37,13 +37,13 @@
       "name": "Cervecería Sur",
       "orgId": "e7a07be3ebbf45b9835cf7976adf790a",
       "org": "4tP1FcoezrQxmnW3q2awikqypxxLXvnRHVBUFYAvqeRd",
-      "orgAuthority": "3WizTcrLz2uvF8xQimVWyFfAWD1ZokRzg9Ca9X1Z9skn",
+      "orgAuthority": "CkbETiXR3GtVhcZ4QVxDvTFt4xS4svAxNprRUVa42WpG",
       "progId": "e5754c33f99245039553a40283e60373",
       "program": "4ruNWvKczfLT5dPNaN7r4WR443j6QiX8apGUGncyRCKg",
       "sasCredential": "42uzyzijFUgukazzLkLg3FWXZDBCoC1JRFb1Ds18YnFj",
       "statusList": "FyTxXL7JujF3KWW1rbB41HtRmvLhBf1bvy4zomkQe85D",
-      "grantSigner": "J9hHGT77s4dEnyh8WZEWh7mVRCC1jN7sgMUqNHAmEkPF",
-      "grant": "C7EWiNSQ5dMjaUFbNLYQgS1mebmtmzybBYisnUrHhu43",
+      "grantSigner": "87nHuf9vomRisVTmmYgveKzKohrVrvQ5zstkACzQXdq9",
+      "grant": "2RDtm2NBknBKPVPKc8esv2sqNTht1ohddq5CsLCGQMQz",
       "schemas": [
         {
           "index": 0,
@@ -65,13 +65,13 @@
       "name": "Comunidad UPDS",
       "orgId": "22af068ec1f64248b3bb16bb2d54c056",
       "org": "CjG8zEuDQWNbnZi4WXxKZjGST8xkFS2ynzRSajskAsfh",
-      "orgAuthority": "65Ts8H4RZsVwRGkDqtBiPAzm1Q3PVhQyruJJs6nZ1LUx",
+      "orgAuthority": "EgGGeWFpFagWtNpkezUPZBYMUyRBBJwB6h6gUhLQqoXr",
       "progId": "e7a8c9fbb97345519633f0804e43741a",
       "program": "8BSERVSEi9CG62PfjydCVn6sgzNaCFYdmYFChTc4XoLu",
       "sasCredential": "8pgf2vB8XZf8rjfwrZfA5H81XWrBSJ59tjbyS6xqPmZ8",
       "statusList": "DEGCdVtDQTWqnx1GBV2G74B57zuAQvE4nUU8S3b5oDyZ",
-      "grantSigner": "9v6pUdLptFCCi8x6yDUzfpsL7Q5kBn7fr1ewuy96zt4u",
-      "grant": "6LPdjHHUGNuE5aQ4oonZw2FMKPvnaKcY9nTRN9iTLeHa",
+      "grantSigner": "5v3CqjmEqAWXwNqBztaWVcHLid6gvTmhugQMTQdJxXbc",
+      "grant": "EJJAAJaPZKTkNNoTMAifMvRgRpFLRgbNs5ikwUTK4tbN",
       "schemas": [
         {
           "index": 0,
