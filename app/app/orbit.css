@@ -1,0 +1,252 @@
+/* OrbitQuest — sistema visual basado en la marca ("C · Pin de misión").
+   Colores muestreados de los PNG de marca: violeta #7552CC, azul #037EF3,
+   tinta #0D0F1C, fondo #F6F7F9. Formas redondeadas, iconos de trazo grueso. */
+
+:root {
+  --violet: #7552cc;
+  --violet-50: #f4f0fc;
+  --violet-100: #ebe4f9;
+  --violet-200: #d6ceee;
+  --violet-300: #c1b1e8;
+  --violet-400: #957bd7;
+  --violet-600: #6442b8;
+  --violet-700: #523599;
+
+  --blue: #037ef3;
+  --blue-50: #eaf4ff;
+  --blue-100: #d4e9fe;
+  --blue-600: #036fd6;
+  --blue-700: #0260b9;
+
+  --ink: #0d0f1c;
+  --ink-2: #2a2d3d;
+  --muted: #5f6377;
+  --subtle: #9a9db0;
+  --line: #e3e5ec;
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --white: #ffffff;
+
+  --font: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(13 15 28 / 0.06);
+  --shadow-md: 0 6px 20px rgb(13 15 28 / 0.08);
+  --shadow-lg: 0 18px 48px rgb(13 15 28 / 0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { background: #eceef3; }
+body {
+  margin: 0; min-height: 100dvh; color: var(--ink); font-family: var(--font);
+  font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { margin: 0; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
+p { margin: 0; }
+a { color: var(--blue-600); text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: var(--r-sm); }
+::selection { background: var(--violet-200); }
+
+@keyframes oqPulse { 0% { transform: scale(.55); opacity: .9 } 100% { transform: scale(1.35); opacity: 0 } }
+@keyframes oqSpin { to { transform: rotate(360deg) } }
+@keyframes oqIn { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+.oq-spin { animation: oqSpin 1s linear infinite; }
+
+/* ───────────── marco móvil ───────────── */
+.oq-shell { position: relative; max-width: 480px; min-height: 100dvh; margin: 0 auto; background: var(--bg); }
+@media (min-width: 520px) { .oq-shell { box-shadow: var(--shadow-md); } }
+.oq-page { padding: 20px 20px 32px; display: flex; flex-direction: column; animation: oqIn .25s ease-out; }
+.oq-page--tabs { padding-bottom: 120px; }
+.oq-page--cta { padding-bottom: 128px; }
+.oq-page--full { min-height: 100dvh; }
+.oq-spacer { flex: 1; }
+.oq-stack { display: flex; flex-direction: column; gap: 12px; }
+.oq-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* ───────────── texto ───────────── */
+.oq-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.oq-muted { color: var(--muted); }
+.oq-h1 { font-size: 34px; }
+.oq-h2 { font-size: 22px; }
+.oq-big { font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; font-variant-numeric: tabular-nums; }
+
+/* ───────────── botones ───────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 18px; border-radius: var(--r-pill); border: 1.5px solid transparent;
+  font-weight: 700; font-size: 15px; cursor: pointer; background: transparent; text-decoration: none;
+  transition: background .15s, border-color .15s, transform .1s;
+}
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--violet); color: var(--white); }
+.btn-primary:hover:not(:disabled) { background: var(--violet-600); }
+.btn-blue { background: var(--blue-50); color: var(--blue-700); }
+.btn-blue:hover:not(:disabled) { background: var(--blue-100); }
+.btn-soft { background: var(--violet-50); color: var(--violet-700); }
+.btn-soft:hover:not(:disabled) { background: var(--violet-100); }
+.btn-outline { background: var(--card); border-color: var(--line); color: var(--ink); }
+.btn-outline:hover:not(:disabled) { border-color: var(--subtle); }
+.btn-ghost { color: var(--muted); }
+.btn-ghost:hover:not(:disabled) { background: rgb(13 15 28 / 0.05); }
+.btn-lg { width: 100%; min-height: 58px; font-size: 17px; }
+.btn-circle { width: 48px; height: 48px; padding: 0; border-radius: 50%; }
+
+/* ───────────── tarjetas ───────────── */
+.card {
+  display: flex; flex-direction: column; gap: 8px; padding: 18px;
+  background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-lg);
+  color: inherit;
+}
+a.card { transition: border-color .15s, box-shadow .15s; }
+a.card:hover { border-color: var(--violet-300); box-shadow: var(--shadow-md); }
+.card[aria-disabled='true'] { opacity: 0.55; }
+.card-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+
+/* tarjeta oscura con la órbita de la marca */
+.oq-hero {
+  position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--ink); color: var(--white);
+  padding: 24px;
+}
+.oq-hero > * { position: relative; }
+.oq-hero .oq-orbit { position: absolute; right: -40px; top: -40px; pointer-events: none; }
+
+/* ───────────── etiquetas y pastillas ───────────── */
+.tag {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill);
+  font-size: 13px; font-weight: 600; background: var(--bg); color: var(--ink-2);
+}
+.tag-blue { background: var(--blue-50); color: var(--blue-700); }
+.tag-violet { background: var(--violet-50); color: var(--violet-700); }
+.tag-dark { background: rgb(255 255 255 / 0.08); color: var(--white); border: 1px solid rgb(255 255 255 / 0.14); }
+.tag-outline { background: var(--card); border: 1.5px solid var(--line); }
+.pill-reward { padding: 5px 12px; border-radius: var(--r-pill); font-weight: 800; font-size: 15px; }
+
+/* filtros tipo chip */
+.oq-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; }
+.oq-chip {
+  flex: none; min-height: 44px; padding: 0 18px; border-radius: var(--r-pill); cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--card); font-weight: 700; font-size: 15px;
+}
+.oq-chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+
+/* ───────────── baldosas de icono ───────────── */
+.oq-tile {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: var(--r-sm); color: var(--white);
+}
+.oq-tile--blue { background: var(--blue); }
+.oq-tile--violet { background: var(--violet); }
+.oq-tile--ink { background: var(--ink); }
+.oq-tile--white { background: var(--white); color: var(--blue); }
+.oq-tile--lg { width: 64px; height: 64px; border-radius: var(--r-md); }
+
+/* ───────────── progreso ───────────── */
+.oq-bar { height: 8px; border-radius: var(--r-pill); background: var(--line); overflow: hidden; }
+.oq-bar > div { height: 100%; border-radius: var(--r-pill); background: var(--blue); transition: width .4s ease; }
+.oq-bar--soft { background: var(--blue-100); }
+
+/* ───────────── listas de pasos ───────────── */
+.oq-step { display: flex; align-items: center; gap: 14px; min-height: 52px; font-size: 16px; font-weight: 600; }
+.oq-step.is-done span { color: var(--subtle); text-decoration: line-through; }
+.oq-check-icon { flex: none; color: var(--blue); }
+.oq-divided > * + * { border-top: 1.5px solid var(--line); }
+
+/* ───────────── barras inferiores ───────────── */
+.oq-tabs {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(480px, 100%); z-index: 5;
+  height: 84px; padding-bottom: 14px; display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--card); border-top: 1.5px solid var(--line);
+}
+.oq-tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font-size: 13px; font-weight: 700; color: var(--subtle);
+}
+.oq-tab[aria-current='page'] { color: var(--blue); }
+.oq-cta {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(480px, 100%); z-index: 5;
+  padding: 14px 20px 26px; background: linear-gradient(to top, var(--bg) 75%, transparent);
+}
+
+/* ───────────── hoja inferior ───────────── */
+.oq-sheet-backdrop {
+  position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: flex-end;
+  background: rgb(13 15 28 / 0.5);
+}
+.oq-sheet {
+  width: min(480px, 100%); margin: 0 auto; background: var(--card); border-radius: var(--r-lg) var(--r-lg) 0 0;
+  padding: 12px 20px 28px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column;
+  animation: oqIn .2s ease-out;
+}
+.oq-sheet-handle { width: 44px; height: 5px; border-radius: var(--r-pill); background: var(--line); margin: 0 auto 18px; }
+.oq-line { display: flex; justify-content: space-between; font-size: 16px; padding: 10px 0; }
+
+/* ───────────── anillos NFC ───────────── */
+.oq-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+.oq-rings { position: relative; display: flex; align-items: center; justify-content: center; }
+.oq-ring {
+  position: absolute; border-radius: 50%; border: 2px solid;
+  animation-name: oqPulse; animation-timing-function: ease-out; animation-iteration-count: infinite;
+}
+.oq-ring-core {
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--card); color: var(--violet); border: 1.5px solid var(--line); transition: background .3s, color .3s;
+}
+.oq-ring-core.is-reading { background: var(--violet); color: var(--white); border-color: var(--violet); }
+
+/* ───────────── pasaporte ───────────── */
+.oq-badges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.oq-badge {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 6px;
+  background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-md);
+  font-size: 13px; font-weight: 700; text-align: center;
+}
+.oq-badge.is-locked { border-style: dashed; color: var(--subtle); background: transparent; }
+.oq-badge .oq-tile { border-radius: 50%; }
+.oq-avatar {
+  width: 48px; height: 48px; border-radius: 50%; flex: none; display: flex; align-items: center;
+  justify-content: center; font-weight: 700; font-size: 17px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oq-ring, .oq-spin, .oq-page, .oq-sheet { animation: none; }
+}
+
+/* ───────────── onboarding ───────────── */
+.oq-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 16px; }
+.oq-steps > span { height: 6px; border-radius: var(--r-pill); background: var(--line); transition: background .3s; }
+.oq-steps > span.is-on { background: var(--violet); }
+.oq-step-body { margin-top: 32px; animation: oqIn .25s ease-out; }
+.oq-field { display: flex; flex-direction: column; gap: 8px; font-weight: 700; font-size: 14px; color: var(--ink-2); }
+.oq-input {
+  min-height: 56px; padding: 0 18px; border-radius: var(--r-md); border: 1.5px solid var(--line);
+  background: var(--card); font: inherit; font-size: 18px; font-weight: 600; color: var(--ink);
+}
+.oq-input:focus-visible { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px var(--violet-100); }
+.oq-pick { flex-direction: row; align-items: center; gap: 14px; cursor: pointer; font: inherit; text-align: left; }
+.oq-pick:hover { border-color: var(--violet-300); }
+.oq-pick.is-on { border-color: var(--violet); box-shadow: 0 0 0 3px var(--violet-100); }
+.oq-pick-check {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line);
+  display: flex; align-items: center; justify-content: center; color: var(--white);
+}
+.oq-pick.is-on .oq-pick-check { background: var(--violet); border-color: var(--violet); }
+
+/* ───────────── saldos por marca ───────────── */
+.oq-balance { gap: 10px; }
+.oq-join-more {
+  flex-direction: row; align-items: center; justify-content: center; gap: 8px;
+  border-style: dashed; color: var(--muted); font-weight: 700; min-height: 56px;
+}
+.oq-brand-chip {
+  align-self: flex-start; padding: 3px 10px; border-radius: var(--r-pill); font-size: 12px; font-weight: 700;
+}
+.oq-chip--brand { display: inline-flex; align-items: center; gap: 8px; padding: 0 16px 0 8px; color: var(--ink); }
+.oq-chip--brand .oq-tile { border-radius: 50%; }
+.oq-chip--brand[aria-pressed='true'] .oq-tile { box-shadow: 0 0 0 2px var(--white); }
