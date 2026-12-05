@@ -1,8 +1,10 @@
+import { existsSync } from 'node:fs';
 // Prueba e2e del canje on-chain en devnet (F4) sin Privy: una wallet de prueba
 // hace de usuario. El backend arma sync_points + redeem, co-firma (relayer +
 // grant), la "wallet" firma, el backend valida, envía y confirma.
 // Uso (desde app/): npx tsx scripts/e2e-redeem.mts
-process.loadEnvFile?.('.env');
+// En local lee app/.env; en Render las variables vienen del entorno.
+if (existsSync('.env')) process.loadEnvFile('.env');
 import {
   generateKeyPair,
   getAddressFromPublicKey,

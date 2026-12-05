@@ -1,6 +1,8 @@
+import { existsSync } from 'node:fs';
 import { defineConfig } from 'drizzle-kit';
 
-process.loadEnvFile?.('.env');
+// En local lee app/.env; en Render las variables vienen del entorno.
+if (existsSync('.env')) process.loadEnvFile('.env');
 
 export default defineConfig({
   dialect: 'postgresql',

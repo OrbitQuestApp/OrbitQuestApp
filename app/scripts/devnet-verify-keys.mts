@@ -1,8 +1,9 @@
 // Verifica que las llaves de app/.env coinciden con lo que hay on-chain en devnet:
 // authority de cada org, grant vigente del backend y (opcional) grants viejos revocados.
 // Uso: npx tsx scripts/devnet-verify-keys.mts [devnet.json anterior]
-process.loadEnvFile?.('.env');
-import fs from 'node:fs';
+// En local lee app/.env; en Render las variables vienen del entorno.
+if (existsSync('.env')) process.loadEnvFile('.env');
+import fs, { existsSync } from 'node:fs';
 import { createKeyPairSignerFromBytes, createSolanaRpc, getBase58Encoder, type Address } from '@solana/kit';
 import { fetchMaybeIssuerGrant, fetchMaybeOrganization, findGrantPda } from '@orbitquest/oq-core';
 
