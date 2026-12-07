@@ -1,9 +1,11 @@
-// Login por código de un solo uso enviado al email.
-// Todavía no hay proveedor de email: en desarrollo el código se imprime en la
-// consola del servidor; en producción falla hasta configurar uno.
+// Login por código de un solo uso enviado al email (Resend).
+// Sin RESEND_API_KEY, en desarrollo el código se imprime en la consola del
+// servidor; en producción el login falla hasta configurarlo.
 import { createHash, randomInt, timingSafeEqual } from 'node:crypto';
 import { and, desc, eq, gt, isNull } from 'drizzle-orm';
 import { db, schema } from './db';
+import { loginCodeEmail, sendEmail } from './email';
+import { env } from './env';
 import { HttpError } from './session';
 
 const TTL_MS = 10 * 60 * 1000;
@@ -31,13 +33,28 @@ export async function sendCode(email: string): Promise<void> {
     throw new HttpError(429, 'too_soon', 'Espera unos segundos antes de pedir otro código');
   }
 
-  const code = String(randomInt(0, 1_000_000)).padStart(6, '0');
-  await db.insert(schema.loginCodes).values({ email, codeHash: hash(email, code), expiresAt: new Date(Date.now() + TTL_MS) });
-
-  if (process.env.NODE_ENV === 'production') {
+  if (!env.emailEnabled() && process.env.NODE_ENV === 'production') {
     throw new HttpError(503, 'no_email_provider', 'El envío de emails todavía no está configurado');
   }
-  console.info(`[orbitquest] Código de acceso para ${email}: ${code}`);
+
+  const code = String(randomInt(0, 1_000_000)).padStart(6, '0');
+  const [row] = await db
+    .insert(schema.loginCodes)
+    .values({ email, codeHash: hash(email, code), expiresAt: new Date(Date.now() + TTL_MS) })
+    .returning({ id: schema.loginCodes.id });
+
+  if (!env.emailEnabled()) {
+    console.info(`[orbitquest] Código de acceso para ${email}: ${code}`);
+    return;
+  }
+  try {
+    await sendEmail({ to: email, ...loginCodeEmail(code) });
+  } catch (e) {
+    // Si no se pudo enviar, el código no sirve: se borra para no bloquear el reintento.
+    await db.delete(schema.loginCodes).where(eq(schema.loginCodes.id, row.id));
+    console.error(e);
+    throw new HttpError(502, 'email_failed', 'No pudimos enviarte el código. Intenta de nuevo en un momento');
+  }
 }
 
 /** Valida el código y devuelve el id del usuario (lo crea la primera vez). */

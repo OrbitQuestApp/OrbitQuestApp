@@ -8,6 +8,11 @@ function req(name: string): string {
 export const env = {
   sessionSecret: () => req('SESSION_SECRET'),
   jobSecret: () => req('JOB_SECRET'),
+  /** Sin RESEND_API_KEY, en desarrollo el código de acceso se imprime en la consola. */
+  emailEnabled: () => !!process.env.RESEND_API_KEY,
+  resendApiKey: () => req('RESEND_API_KEY'),
+  /** Remitente en un dominio verificado en Resend, p. ej. "OrbitQuest <acceso@tudominio.com>". */
+  emailFrom: () => req('EMAIL_FROM'),
   /** La cadena es opcional: sin OQ_CORE_ID los vales quedan pendientes de emitir. */
   chainEnabled: () => !!process.env.OQ_CORE_ID && !!process.env.RELAYER_SECRET_KEY,
   coreContractId: () => req('OQ_CORE_ID'),

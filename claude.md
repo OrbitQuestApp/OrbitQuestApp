@@ -9,7 +9,7 @@
 
 | Tema | Decisión |
 |---|---|
-| Nombre | **OrbitQuest** (dominio por definir) |
+| Nombre | **OrbitQuest** (dominio: `orbitquest.lat`) |
 | Cadena | **Stellar / Soroban**. Se abandona la versión en Solana |
 | Propuesta de valor | Misiones de marca + uso diario del comercio (misión de recurrencia = tarjeta de sellos) |
 | Verificación de presencia | Tags **NFC NTAG 424 DNA con SUN/CMAC**, validados en el backend |
@@ -172,7 +172,7 @@ operators        (user_id, program_id, role: owner|cashier)
 | `POST /api/admin/missions`, `GET /api/admin/metrics` | Panel |
 
 ### 3.3 Verificación NFC (SUN)
-1. El tag NTAG 424 DNA abre `https://<dominio>/t?p=<PICCData cifrado>&c=<SDMMAC>`.
+1. El tag NTAG 424 DNA abre `https://orbitquest.lat/t?p=<PICCData cifrado>&c=<SDMMAC>`.
 2. El backend descifra `p` con la llave de metadatos (AES-128) y obtiene **UID + contador**.
 3. Deriva la llave de sesión con la llave de archivo del tag y recalcula el **CMAC** → debe coincidir con `c`.
 4. Exige `contador > last_counter` (anti-replay) y actualiza el valor.
@@ -229,7 +229,7 @@ Llaves: **una por tag, derivada de una llave maestra** (KDF con el UID). La llav
 ## 6. Cronograma (5 semanas)
 
 ### Semana 1 — Base
-- [ ] Registrar el dominio de OrbitQuest
+- [x] Registrar el dominio `orbitquest.lat` (verificado en Resend para el envío de emails)
 - [ ] Pedir 20–30 tags NTAG 424 DNA (algunos anti-metal) + lector USB ACR1252U
 - [ ] Workspace de contratos; `oq_core` con storage, programas, emisión y canje
 - [ ] Tests del flujo feliz y de casos de error

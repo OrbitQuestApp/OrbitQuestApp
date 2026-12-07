@@ -11,7 +11,7 @@ npm run db:migrate
 npm run dev
 ```
 
-**Login:** email + código de 6 dígitos. Todavía no hay proveedor de email: en desarrollo el código aparece en la consola del servidor (`[orbitquest] Código de acceso para …`).
+**Login:** email + código de 6 dígitos, enviado con Resend (`RESEND_API_KEY` y `EMAIL_FROM`). Sin `RESEND_API_KEY`, en desarrollo el código aparece en la consola del servidor (`[orbitquest] Código de acceso para …`).
 
 ## Cómo funciona el canje
 
@@ -23,7 +23,6 @@ El usuario nunca firma transacciones ni necesita XLM. Las marcas `ct`, `cs`, `up
 
 ## Pendiente
 
-- Proveedor de email para los códigos de acceso.
 - Modo cajero (escanear el código y llamar a `redeem` on-chain).
 - Verificación real de tags NFC (SUN/CMAC) en `/api/missions/[id]/step`.
 - Job de raíz diaria (`commit_root`).
